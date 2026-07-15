@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abiad Mahesar — Environmental & Documentary Photography</title>
+<meta name="description" content="Environmental and documentary photography by Abiad Mahesar, based in Karachi. The coast, the green that hangs on, and the world we build over both.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="author" content="Abiad Mahesar">
+<!-- Open Graph / Twitter (set og:url + absolute og:image host on deploy) -->
+<meta property="og:title" content="Abiad Mahesar — Environmental & Documentary Photography">
+<meta property="og:description" content="Land, water, and the lives in between. Photography from Karachi.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Abiad Mahesar — Environmental & Documentary Photography">
+<meta name="twitter:description" content="Land, water, and the lives in between. Photography from Karachi.">
+<meta name="twitter:image" content="assets/og-image.jpg">
+<!-- Icons -->
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@300;400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<!-- LCP: preload the hero landing image -->
+<link rel="preload" as="image" href="assets/photos/IMG_3504_1600.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<canvas id="shader" aria-hidden="true"></canvas>
+<div class="scroll-progress" aria-hidden="true"><span id="pageProg"></span></div>
+<a class="skip-link" href="#chapters">Skip to work</a>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Abiad Mahesar — home">
+    <span class="b-name">Abiad Mahesar</span>
+    <span class="b-sub">Photography — Karachi</span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#tidelines"><i>01</i>Tidelines</a>
+    <a href="#green"><i>02</i>Green</a>
+    <a href="#traces"><i>03</i>Traces</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span></button>
+</header>
+
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+  <a href="#tidelines"><span>01</span>Tidelines</a>
+  <a href="#green"><span>02</span>Where Green Persists</a>
+  <a href="#traces"><span>03</span>Human Traces</a>
+  <a href="#about"><span>—</span>About</a>
+  <a href="#contact"><span>—</span>Contact</a>
+</nav>
+
+<main id="top">
+  <!-- ============ ZOOM-PARALLAX HERO ============ -->
+  <section class="zoom" id="hero" aria-label="Introduction">
+    <div class="zoom-sticky">
+      <div class="zoom-stage" id="zoomStage"></div>
+      <div class="zoom-hint" id="zoomHint">
+        <span class="tag">Abiad Mahesar</span>
+        <span class="hint-line">Scroll to enter <span class="arr">↓</span></span>
+      </div>
+      <div class="zoom-intro" id="zoomIntro">
+        <p class="tag" id="introKicker"></p>
+        <h1 class="intro-title" id="introTitle"></h1>
+        <div class="intro-meta" id="introMeta"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATEMENT ============ -->
+  <section class="statement" id="statement">
+    <p class="reveal-words" id="statementText"></p>
+  </section>
+
+  <!-- ============ CHAPTER INDEX ============ -->
+  <section class="index" id="chapters" aria-label="Chapters">
+    <div class="index-head reveal">
+      <span class="tag">The Work — Three Chapters</span>
+      <span class="tag">Karachi · 2023—2025</span>
+    </div>
+    <div id="indexList"></div>
+  </section>
+
+  <!-- ============ CHAPTERS (asymmetric galleries, built by JS) ============ -->
+  <div id="chaptersRoot"></div>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about" id="about">
+    <div class="portrait reveal"><div class="portrait-inner" id="aboutImg"></div></div>
+    <div class="about-body">
+      <span class="tag reveal">About</span>
+      <h2 class="reveal-words" id="aboutHead"></h2>
+      <div id="aboutBody"></div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact">
+    <div class="bg" id="contactBg"></div>
+    <div class="contact-inner">
+      <span class="tag reveal">Get in touch</span>
+      <h2 class="reveal-words" id="contactHead">Let's document something together.</h2>
+      <p class="line reveal" id="contactLine"></p>
+      <a class="email reveal" id="contactEmail" href="#">email</a>
+      <div class="socials reveal" id="socials"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© <span id="year"></span> Abiad Mahesar</span>
+  <span>Environmental &amp; Documentary Photography</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photograph viewer">
+  <div class="stage">
+    <button class="nav-arrow prev" id="lbPrev" aria-label="Previous photograph">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <img id="lbImg" alt="">
+    <button class="nav-arrow next" id="lbNext" aria-label="Next photograph">
+      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="lb-cap"><span class="m" id="lbMeta"></span></div>
+  </div>
+  <button class="close" id="lbClose" aria-label="Close viewer">
+    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
