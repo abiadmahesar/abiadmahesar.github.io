@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Update the host below to your live domain on deploy.
-Sitemap: https://example.com/sitemap.xml
+Sitemap: https://abiadmahesar.github.io/sitemap.xml
